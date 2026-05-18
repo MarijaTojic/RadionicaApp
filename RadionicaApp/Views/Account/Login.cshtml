@@ -1,0 +1,23 @@
+﻿@{
+    ViewBag.Title = "Prijava";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<div class="container">
+    <h2>Prijava na sistem</h2>
+    @if (ViewBag.Greska != null)
+    {
+        <div class="alert alert-danger">@ViewBag.Greska</div>
+    }
+    <form method="post" action="/Account/Login">
+        <div class="form-group">
+            <label>Korisničko ime</label>
+            <input type="text" name="korisnickoIme" class="form-control" required />
+        </div>
+        <div class="form-group">
+            <label>Šifra</label>
+            <input type="password" name="sifra" class="form-control" required />
+        </div>
+        <button type="submit" class="btn btn-primary">Prijavi se</button>
+        <a href="/Account/Registracija" class="btn btn-link">Registruj se</a>
+    </form>
+</div>

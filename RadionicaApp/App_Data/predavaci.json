@@ -1,0 +1,35 @@
+[
+  {
+    "KorisnickoIme": "predavac1",
+    "Sifra": "pred123",
+    "JMBG": "1503980710123",
+    "Ime": "Ana",
+    "Prezime": "Anic",
+    "DatumRodjenja": "15/03/1980",
+    "Email": "ana@email.com",
+    "OblastEkspertize": "PROGRAMIRANJE",
+    "StatusNaloga": "AKTIVAN"
+  },
+  {
+    "KorisnickoIme": "predavac2",
+    "Sifra": "pred456",
+    "JMBG": "2204985720456",
+    "Ime": "Petar",
+    "Prezime": "Peric",
+    "DatumRodjenja": "22/04/1985",
+    "Email": "petar@email.com",
+    "OblastEkspertize": "DIZAJN",
+    "StatusNaloga": "AKTIVAN"
+  },
+  {
+    "KorisnickoIme": "Ana",
+    "Sifra": "123456",
+    "JMBG": "1234567891011",
+    "Ime": "Ana",
+    "Prezime": "Pajic",
+    "DatumRodjenja": "25/08/1999",
+    "Email": "ana@gmail.com",
+    "OblastEkspertize": "UMETNOST",
+    "StatusNaloga": "AKTIVAN"
+  }
+]

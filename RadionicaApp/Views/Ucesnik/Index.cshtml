@@ -1,0 +1,48 @@
+﻿@using RadionicaApp.Models
+@model List<RadionicaApp.Models.Radionica>
+@{
+    ViewBag.Title = "Radionice";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<div class="container">
+    <h2>Dostupne radionice</h2>
+    @if (TempData["Greska"] != null)
+    {
+        <div class="alert alert-danger">@TempData["Greska"]</div>
+    }
+    @if (TempData["Uspeh"] != null)
+    {
+        <div class="alert alert-success">@TempData["Uspeh"]</div>
+    }
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>Naziv</th>
+                <th>Kategorija</th>
+                <th>Datum početka</th>
+                <th>Trajanje</th>
+                <th>Mesto</th>
+                <th>Slobodna mesta</th>
+                <th>Akcija</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var r in Model)
+            {
+                <tr>
+                    <td>@r.Naziv</td>
+                    <td>@r.Kategorija</td>
+                    <td>@r.DatumVremePocetka</td>
+                    <td>@r.Trajanje min</td>
+                    <td>@r.MestoOdrzavanja</td>
+                    <td>@ViewData["slobodna_" + r.Id]</td>
+                    <td>
+                        <a href="/Ucesnik/PrijaviSeNaRadionicu/@r.Id"
+                           class="btn btn-primary btn-sm">Prijavi se</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+    <a href="/Account/Logout" class="btn btn-danger">Odjavi se</a>
+</div>

@@ -1,0 +1,55 @@
+﻿@using RadionicaApp.Models
+@{
+    ViewBag.Title = "Pregled prijava";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var prijave = ViewBag.Prijave as List<RadionicaApp.Models.Prijava>;
+    var uczesnici = ViewBag.Uczesnici as List<RadionicaApp.Models.Ucesnik>;
+    var radionica = ViewBag.Radionica as RadionicaApp.Models.Radionica;
+}
+<div class="container">
+    <h2>Prijave za radionicu: @radionica.Naziv</h2>
+    <form method="get" action="/Predavac/PregledPrijava" class="form-inline mb-3">
+        <input type="hidden" name="radionicaId" value="@radionica.Id" />
+        <input type="text" name="filterJMBG" value="@ViewBag.FilterJMBG"
+               placeholder="JMBG" class="form-control mr-2" />
+        <input type="text" name="filterIme" value="@ViewBag.FilterIme"
+               placeholder="Ime" class="form-control mr-2" />
+        <input type="text" name="filterPrezime" value="@ViewBag.FilterPrezime"
+               placeholder="Prezime" class="form-control mr-2" />
+        <select name="filterStatus" class="form-control mr-2">
+            <option value="">Svi statusi</option>
+            <option value="AKTIVNA" selected="@(ViewBag.FilterStatus == "AKTIVNA")">AKTIVNA</option>
+            <option value="OTKAZANA" selected="@(ViewBag.FilterStatus == "OTKAZANA")">OTKAZANA</option>
+        </select>
+        <input type="hidden" name="sortPolje" value="@ViewBag.SortPolje" />
+        <input type="hidden" name="sortSmer" value="@ViewBag.SortSmer" />
+        <button type="submit" class="btn btn-primary">Filtriraj</button>
+        <a href="/Predavac/PregledPrijava?radionicaId=@radionica.Id"
+           class="btn btn-secondary ml-2">Resetuj</a>
+    </form>
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th><a href="/Predavac/PregledPrijava?radionicaId=@radionica.Id&sortPolje=jmbg&sortSmer=@(ViewBag.SortPolje=="jmbg" && ViewBag.SortSmer=="asc" ? "desc" : "asc")">JMBG @(ViewBag.SortPolje == "jmbg" ? (ViewBag.SortSmer == "asc" ? "▲" : "▼") : "")</a></th>
+                <th><a href="/Predavac/PregledPrijava?radionicaId=@radionica.Id&sortPolje=ime&sortSmer=@(ViewBag.SortPolje=="ime" && ViewBag.SortSmer=="asc" ? "desc" : "asc")">Ime @(ViewBag.SortPolje == "ime" ? (ViewBag.SortSmer == "asc" ? "▲" : "▼") : "")</a></th>
+                <th><a href="/Predavac/PregledPrijava?radionicaId=@radionica.Id&sortPolje=prezime&sortSmer=@(ViewBag.SortPolje=="prezime" && ViewBag.SortSmer=="asc" ? "desc" : "asc")">Prezime @(ViewBag.SortPolje == "prezime" ? (ViewBag.SortSmer == "asc" ? "▲" : "▼") : "")</a></th>
+                <th><a href="/Predavac/PregledPrijava?radionicaId=@radionica.Id&sortPolje=status&sortSmer=@(ViewBag.SortPolje=="status" && ViewBag.SortSmer=="asc" ? "desc" : "asc")">Status @(ViewBag.SortPolje == "status" ? (ViewBag.SortSmer == "asc" ? "▲" : "▼") : "")</a></th>
+                <th>Datum prijave</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var p in prijave)
+            {
+                var u = uczesnici.FirstOrDefault(x => x.KorisnickoIme == p.UcesnikKorisnickoIme);
+                <tr>
+                    <td>@(u != null ? u.JMBG : "N/A")</td>
+                    <td>@(u != null ? u.Ime : "N/A")</td>
+                    <td>@(u != null ? u.Prezime : "N/A")</td>
+                    <td>@p.Status</td>
+                    <td>@p.DatumVremeKreiranja</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+    <a href="/Predavac/Index" class="btn btn-secondary">Nazad</a>
+</div>

@@ -1,0 +1,38 @@
+[
+  {
+    "Id": "r001",
+    "PredavacKorisnickoIme": "predavac1",
+    "Naziv": "Uvod u C#",
+    "Opis": "Osnove C# programiranja",
+    "Kategorija": "PROGRAMIRANJE",
+    "DatumVremePocetka": "20/12/2026 10:00",
+    "Trajanje": 120,
+    "MestoOdrzavanja": "Sala 1",
+    "MaksimalanBrojUcesnika": 20,
+    "Status": "AKTIVNA"
+  },
+  {
+    "Id": "r002",
+    "PredavacKorisnickoIme": "predavac2",
+    "Naziv": "Osnove dizajna",
+    "Opis": "UI/UX dizajn za pocetnike",
+    "Kategorija": "DIZAJN",
+    "DatumVremePocetka": "25/12/2026 14:00",
+    "Trajanje": 90,
+    "MestoOdrzavanja": "Sala 2",
+    "MaksimalanBrojUcesnika": 15,
+    "Status": "AKTIVNA"
+  },
+  {
+    "Id": "r639147419865754136",
+    "PredavacKorisnickoIme": "Ana",
+    "Naziv": "Umetnost ",
+    "Opis": "Slikanje",
+    "Kategorija": "UMETNOST",
+    "DatumVremePocetka": "25/05/2026 12:00",
+    "Trajanje": 91,
+    "MestoOdrzavanja": "Novi Sad",
+    "MaksimalanBrojUcesnika": 10,
+    "Status": "AKTIVNA"
+  }
+]

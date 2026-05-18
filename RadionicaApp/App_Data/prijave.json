@@ -1,0 +1,23 @@
+[
+  {
+    "Id": "pr639147416319115926",
+    "UcesnikKorisnickoIme": "Marija",
+    "RadionicaId": "r001",
+    "Status": "OTKAZANA",
+    "DatumVremeKreiranja": "18/05/2026 22:53"
+  },
+  {
+    "Id": "pr639147416441057214",
+    "UcesnikKorisnickoIme": "Marija",
+    "RadionicaId": "r002",
+    "Status": "AKTIVNA",
+    "DatumVremeKreiranja": "18/05/2026 22:54"
+  },
+  {
+    "Id": "pr639147420018065572",
+    "UcesnikKorisnickoIme": "Marija",
+    "RadionicaId": "r639147419865754136",
+    "Status": "AKTIVNA",
+    "DatumVremeKreiranja": "18/05/2026 23:00"
+  }
+]

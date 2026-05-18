@@ -1,0 +1,93 @@
+﻿@model List<RadionicaApp.Models.Predavac>
+@{
+    ViewBag.Title = "Upravljanje predavačima";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<div class="container">
+    <h2>Predavači</h2>
+    @if (TempData["Uspeh"] != null)
+    {
+        <div class="alert alert-success">@TempData["Uspeh"]</div>
+    }
+    <a href="/Admin/NapraviPredavaca" class="btn btn-success mb-3">Dodaj predavača</a>
+    <form method="get" action="/Admin/Index" class="mb-3">
+        <div class="row">
+            <div class="col-md-2">
+                <input type="text" name="filterJMBG" value="@ViewBag.FilterJMBG"
+                       placeholder="JMBG" class="form-control" />
+            </div>
+            <div class="col-md-2">
+                <input type="text" name="filterIme" value="@ViewBag.FilterIme"
+                       placeholder="Ime" class="form-control" />
+            </div>
+            <div class="col-md-2">
+                <input type="text" name="filterPrezime" value="@ViewBag.FilterPrezime"
+                       placeholder="Prezime" class="form-control" />
+            </div>
+            <div class="col-md-2">
+                <input type="text" name="filterEmail" value="@ViewBag.FilterEmail"
+                       placeholder="Email" class="form-control" />
+            </div>
+            <div class="col-md-2">
+                <input type="text" name="filterOblast" value="@ViewBag.FilterOblast"
+                       placeholder="Oblast" class="form-control" />
+            </div>
+            <div class="col-md-2">
+                <select name="filterStatus" class="form-control">
+                    <option value="">Svi statusi</option>
+                    <option value="AKTIVAN" selected="@(ViewBag.FilterStatus == "AKTIVAN")">AKTIVAN</option>
+                    <option value="BLOKIRAN" selected="@(ViewBag.FilterStatus == "BLOKIRAN")">BLOKIRAN</option>
+                </select>
+            </div>
+        </div>
+        <div class="row mt-2">
+            <div class="col-md-2">
+                <input type="text" name="filterDatum" value="@ViewBag.FilterDatum"
+                       placeholder="Datum rođenja" class="form-control" />
+            </div>
+            <div class="col-md-2">
+                <button type="submit" class="btn btn-primary">Filtriraj</button>
+                <a href="/Admin/Index" class="btn btn-secondary ml-2">Resetuj</a>
+            </div>
+        </div>
+    </form>
+    <table class="table table-bordered table-striped">
+        <thead>
+            <tr>
+                <th><a href="/Admin/Index?sortPolje=jmbg&sortSmer=@(ViewBag.SortPolje=="jmbg" && ViewBag.SortSmer=="asc" ? "desc" : "asc")">JMBG @(ViewBag.SortPolje == "jmbg" ? (ViewBag.SortSmer == "asc" ? "▲" : "▼") : "")</a></th>
+                <th><a href="/Admin/Index?sortPolje=ime&sortSmer=@(ViewBag.SortPolje=="ime" && ViewBag.SortSmer=="asc" ? "desc" : "asc")">Ime @(ViewBag.SortPolje == "ime" ? (ViewBag.SortSmer == "asc" ? "▲" : "▼") : "")</a></th>
+                <th><a href="/Admin/Index?sortPolje=prezime&sortSmer=@(ViewBag.SortPolje=="prezime" && ViewBag.SortSmer=="asc" ? "desc" : "asc")">Prezime @(ViewBag.SortPolje == "prezime" ? (ViewBag.SortSmer == "asc" ? "▲" : "▼") : "")</a></th>
+                <th><a href="/Admin/Index?sortPolje=datum&sortSmer=@(ViewBag.SortPolje=="datum" && ViewBag.SortSmer=="asc" ? "desc" : "asc")">Datum rođenja @(ViewBag.SortPolje == "datum" ? (ViewBag.SortSmer == "asc" ? "▲" : "▼") : "")</a></th>
+                <th><a href="/Admin/Index?sortPolje=email&sortSmer=@(ViewBag.SortPolje=="email" && ViewBag.SortSmer=="asc" ? "desc" : "asc")">Email @(ViewBag.SortPolje == "email" ? (ViewBag.SortSmer == "asc" ? "▲" : "▼") : "")</a></th>
+                <th><a href="/Admin/Index?sortPolje=oblast&sortSmer=@(ViewBag.SortPolje=="oblast" && ViewBag.SortSmer=="asc" ? "desc" : "asc")">Oblast @(ViewBag.SortPolje == "oblast" ? (ViewBag.SortSmer == "asc" ? "▲" : "▼") : "")</a></th>
+                <th><a href="/Admin/Index?sortPolje=status&sortSmer=@(ViewBag.SortPolje=="status" && ViewBag.SortSmer=="asc" ? "desc" : "asc")">Status @(ViewBag.SortPolje == "status" ? (ViewBag.SortSmer == "asc" ? "▲" : "▼") : "")</a></th>
+                <th>Akcije</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var p in Model)
+            {
+                <tr>
+                    <td>@p.JMBG</td>
+                    <td>@p.Ime</td>
+                    <td>@p.Prezime</td>
+                    <td>@p.DatumRodjenja</td>
+                    <td>@p.Email</td>
+                    <td>@p.OblastEkspertize</td>
+                    <td>@p.StatusNaloga</td>
+                    <td>
+                        <a href="/Admin/UrediPredavaca/@p.KorisnickoIme"
+                           class="btn btn-warning btn-sm">Uredi</a>
+                        @if (p.StatusNaloga == "AKTIVAN")
+                        {
+                            <a href="/Admin/BlokirajPredavaca/@p.KorisnickoIme"
+                               class="btn btn-danger btn-sm"
+                               onclick="return confirm('Da li ste sigurni? Sve radionice će biti obrisane!')">Blokiraj</a>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+    <a href="/Account/Logout" class="btn btn-danger">Odjavi se</a>
+</div>

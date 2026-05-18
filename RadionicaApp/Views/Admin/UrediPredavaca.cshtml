@@ -1,0 +1,53 @@
+﻿@model RadionicaApp.Models.Predavac
+@{
+    ViewBag.Title = "Uredi predavača";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<div class="container">
+    <h2>Uređivanje predavača: @Model.KorisnickoIme</h2>
+    @if (ViewBag.Greska != null)
+    {
+        <div class="alert alert-danger">@ViewBag.Greska</div>
+    }
+    <form method="post" action="/Admin/UrediPredavaca">
+        <input type="hidden" name="KorisnickoIme" value="@Model.KorisnickoIme" />
+        <input type="hidden" name="JMBG" value="@Model.JMBG" />
+        <div class="form-group">
+            <label>Korisničko ime (ne može se menjati)</label>
+            <input type="text" value="@Model.KorisnickoIme" class="form-control" disabled />
+        </div>
+        <div class="form-group">
+            <label>Šifra</label>
+            <input type="password" name="Sifra" value="@Model.Sifra" class="form-control" required />
+        </div>
+        <div class="form-group">
+            <label>Ime</label>
+            <input type="text" name="Ime" value="@Model.Ime" class="form-control" required />
+        </div>
+        <div class="form-group">
+            <label>Prezime</label>
+            <input type="text" name="Prezime" value="@Model.Prezime" class="form-control" required />
+        </div>
+        <div class="form-group">
+            <label>Datum rođenja (dd/MM/yyyy)</label>
+            <input type="text" name="DatumRodjenja" value="@Model.DatumRodjenja"
+                   class="form-control" required />
+        </div>
+        <div class="form-group">
+            <label>Email</label>
+            <input type="email" name="Email" value="@Model.Email" class="form-control" required />
+        </div>
+        <div class="form-group">
+            <label>Oblast ekspertize</label>
+            <select name="OblastEkspertize" class="form-control">
+                <option value="PROGRAMIRANJE" selected="@(Model.OblastEkspertize == "PROGRAMIRANJE")">PROGRAMIRANJE</option>
+                <option value="DIZAJN" selected="@(Model.OblastEkspertize == "DIZAJN")">DIZAJN</option>
+                <option value="UMETNOST" selected="@(Model.OblastEkspertize == "UMETNOST")">UMETNOST</option>
+                <option value="MUZIKA" selected="@(Model.OblastEkspertize == "MUZIKA")">MUZIKA</option>
+                <option value="SPORT" selected="@(Model.OblastEkspertize == "SPORT")">SPORT</option>
+            </select>
+        </div>
+        <button type="submit" class="btn btn-success">Sačuvaj</button>
+        <a href="/Admin/Index" class="btn btn-secondary">Otkaži</a>
+    </form>
+</div>

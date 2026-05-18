@@ -1,0 +1,54 @@
+﻿@{
+    ViewBag.Title = "Napravi predavača";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<div class="container">
+    <h2>Kreiranje predavača</h2>
+    @if (ViewBag.Greska != null)
+    {
+        <div class="alert alert-danger">@ViewBag.Greska</div>
+    }
+    <form method="post" action="/Admin/NapraviPredavaca">
+        <div class="form-group">
+            <label>Korisničko ime</label>
+            <input type="text" name="KorisnickoIme" class="form-control" required />
+        </div>
+        <div class="form-group">
+            <label>Šifra</label>
+            <input type="password" name="Sifra" class="form-control" required />
+        </div>
+        <div class="form-group">
+            <label>JMBG (13 cifara)</label>
+            <input type="text" name="JMBG" class="form-control" maxlength="13" required />
+        </div>
+        <div class="form-group">
+            <label>Ime</label>
+            <input type="text" name="Ime" class="form-control" required />
+        </div>
+        <div class="form-group">
+            <label>Prezime</label>
+            <input type="text" name="Prezime" class="form-control" required />
+        </div>
+        <div class="form-group">
+            <label>Datum rođenja (dd/MM/yyyy)</label>
+            <input type="text" name="DatumRodjenja" placeholder="dd/MM/yyyy"
+                   class="form-control" required />
+        </div>
+        <div class="form-group">
+            <label>Email</label>
+            <input type="email" name="Email" class="form-control" required />
+        </div>
+        <div class="form-group">
+            <label>Oblast ekspertize</label>
+            <select name="OblastEkspertize" class="form-control">
+                <option value="PROGRAMIRANJE">PROGRAMIRANJE</option>
+                <option value="DIZAJN">DIZAJN</option>
+                <option value="UMETNOST">UMETNOST</option>
+                <option value="MUZIKA">MUZIKA</option>
+                <option value="SPORT">SPORT</option>
+            </select>
+        </div>
+        <button type="submit" class="btn btn-success">Kreiraj</button>
+        <a href="/Admin/Index" class="btn btn-secondary">Otkaži</a>
+    </form>
+</div>

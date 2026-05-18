@@ -1,0 +1,51 @@
+﻿@{
+    ViewBag.Title = "Napravi radionicu";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<div class="container">
+    <h2>Kreiranje radionice</h2>
+    @if (ViewBag.Greska != null)
+    {
+        <div class="alert alert-danger">@ViewBag.Greska</div>
+    }
+    <form method="post" action="/Predavac/NapraviRadionicu" id="formRadionica">
+        <div class="form-group">
+            <label>Naziv</label>
+            <input type="text" name="Naziv" class="form-control" required />
+        </div>
+        <div class="form-group">
+            <label>Opis</label>
+            <textarea name="Opis" class="form-control" required></textarea>
+        </div>
+        <div class="form-group">
+            <label>Kategorija</label>
+            <select name="Kategorija" class="form-control">
+                <option value="PROGRAMIRANJE">PROGRAMIRANJE</option>
+                <option value="DIZAJN">DIZAJN</option>
+                <option value="UMETNOST">UMETNOST</option>
+                <option value="MUZIKA">MUZIKA</option>
+                <option value="SPORT">SPORT</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label>Datum i vreme početka (dd/MM/yyyy HH:mm)</label>
+            <input type="text" name="DatumVremePocetka" class="form-control"
+                   placeholder="dd/MM/yyyy HH:mm" required />
+        </div>
+        <div class="form-group">
+            <label>Trajanje (minuti)</label>
+            <input type="number" name="Trajanje" class="form-control" min="1" required />
+        </div>
+        <div class="form-group">
+            <label>Mesto održavanja</label>
+            <input type="text" name="MestoOdrzavanja" class="form-control" required />
+        </div>
+        <div class="form-group">
+            <label>Maksimalan broj učesnika</label>
+            <input type="number" name="MaksimalanBrojUcesnika" class="form-control"
+                   min="1" required />
+        </div>
+        <button type="submit" class="btn btn-success">Kreiraj</button>
+        <a href="/Predavac/Index" class="btn btn-secondary">Otkaži</a>
+    </form>
+</div>
